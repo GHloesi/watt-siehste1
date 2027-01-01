@@ -2,7 +2,7 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watt siehste? · Stefan L.  Traumkarten</title>
+<title>Watt siehste? ·Stefan L. Traumkarten</title>
 <style>
 	* {
 		box-sizing: border-box
@@ -360,11 +360,52 @@
 	[hidden] {
 		display: none !important
 	}
+
+	#files section {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px
+	}
+
+	#files img {
+		max-width: 85px;
+		max-height: 120px
+	}
+
+	#files a {
+		color: #ffcb7a
+	}
+
+	#studio input[type=checkbox] {
+		width: auto;
+		margin: 0
+	}
+
+	#convert,
+	#refresh {
+		font-size: 14px;
+		padding: 8px;
+		margin: 6px 2px;
+		background: #1f334c
+	}
+
+	#total {
+		margin-top: 14px
+	}
+
+	.card img {
+		object-fit: contain
+	}
+
+	#studio small {
+		margin: 10px 0
+	}
 </style>
 <div id="recover" hidden><span id="reason"></span><button id="retry">Neu verbinden</button></div>
 <dialog id="about">
-	<h2>Watt siehste?</h2>
-	<p>3 bis 10 Personen · 64 Traumkarten</p>
+	<h2>Watt siehste Stefan L. vibecoding?</h2>
+	<p>3 bis 10 Personen · Erweiterbarer Kartensatz nur durch Stefan L.</p>
 	<ol>
 		<li>Alle bekommen fünf Karten. Wer erzählt, schreibt einen Hinweis und wählt dazu ein Bild. Am besten passt der Hinweis zu mehreren Bildern.</li>
 		<li>Alle anderen spielen verdeckt je ein passendes Bild. Tippe auf die Karten zum Vergrößern.</li>
@@ -372,16 +413,25 @@
 		<li>Richtig geraten bringt 3 Punkte. Jede Stimme für deine Ablenkung bringt dir einen Punkt. Wer erzählt, erhält 4 Punkte, wenn mindestens eine Person richtig und eine falsch lag.</li>
 		<li>Die Rolle wandert reihum. Ab 30 Punkten gewinnt der höchste Stand, auch gemeinsam.</li>
 	</ol>
-	<p>Der Starttab hält den Raum offen. Bei Abbruch ↻ antippen oder mit Offline-Namen und PIN zurückkehren. Der Sprachchat ist freiwillig. Alle im Chat hören dich, solange dein Mikro an ist. von Stefan Löseke flyloetrump vibecoding .</p><button id="closeInfo">Verstanden</button>
+	<p>Der Starttab hält den Raum offen. Bei Abbruch ↻ antippen oder mit Offline-Namen und PIN zurückkehren. Der Sprachchat ist freiwillig. Alle im Chat hören dich, solange dein Mikro an ist.</p><button id="closeInfo">Verstanden</button>
 </dialog>
 <dialog id="zoom"><img id="big" alt=""><button id="back">Zurück</button> <button class="primary" id="commit"></button></dialog>
+<dialog id="studio"><button id="closeStudio" style="float:right">Fertig</button>
+	<h2>Kartenwerkstatt nur StefanL.</h2>
+	<p>Wähle Fotos aus. Die Umwandlung läuft lokal auf diesem Gerät. Hier wird nichts hochgeladen.</p>
+	<label>Erste Kartennummer<input id="firstNo" type="number" value="65" min="1" max="999999" inputmode="numeric"></label>
+	<label><input id="crop" type="checkbox"> Mittig auf Hochformat 2:3 zuschneiden</label>
+	<small>Ohne Haken bleibt das ganze Motiv erhalten. JPG mit maximal 600 × 900 Pixeln, Zielgröße bis 200 KB. Transparente Bereiche werden dunkelblau.</small>
+	<input id="photos" type="file" accept="image/*" multiple>
+	<div id="files"></div><small>Jede fertige Karte einzeln herunterladen. Dann die JPGs auf GitHub in den Ordner karten hochladen. Achte auf freie Dateinamen. Die Bilder sind dort öffentlich, auch ohne Raumcode.</small>
+</dialog>
 <main id="entry">
 	<div id="intro">
 		<div class="credit">Spielregeln <button id="aboutStart">i</button></div>
 		<div id="fan"><img src="karten/019.webp" alt=""><img src="karten/001.webp" alt=""><img src="karten/008.webp" alt=""></div>
-		<span class="label">64 Traumkarten · 3–10 Personen</span>
+		<span class="label">3–10 Personen · Traumkarten</span>
 		<h1>Watt siehste?</h1>
-		<p>Fünf Bilder auf der Hand. Ein Hinweis für alle.<br>Wer erkennt deine Geschichte?</p><button id="trial">Proberunde ohne Anmeldung</button>
+		<p>Fünf Bilder auf der Hand. Ein Hinweis für alle.<br>Wer erkennt deine Geschichte?</p><button id="trial">Proberunde ohne Anmeldung</button><small id="total" role="status"></small><button id="refresh">Karten neu laden</button><button id="convert">Fotos umwandeln</button>
 	</div>
 	<div>
 		<article>
@@ -401,7 +451,7 @@
 </main>
 <main hidden id="game">
 	<header><button id="code" title="Einladung kopieren"></button><button id="sound">Effekte an</button><button id="sync" aria-label="Verbindung erneuern">↻</button><button id="exit">Verlassen</button>
-		<div class="credit">v1.0<button id="aboutGame" aria-label="Spielanleitung und Creator-Ecke">i</button></div>
+		<div class="credit">v1.1<button id="aboutGame" aria-label="Spielanleitung und Creator-Ecke">i</button></div>
 	</header>
 	<div id="chat"><button id="voice">Sprachchat aus</button><button id="muteMic" hidden>Mikro an</button><button hidden id="playAudio">Audio starten</button><span id="voiceNote" role="status"></span></div>
 	<div id="round"></div>
@@ -1383,7 +1433,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		if (mic || waitingMic) stopVoice()
 		connecting = true;
 		$('retry').disabled = true
-		const dest = 'siehste-v1-' + code
+		const dest = 'siehste-v11-' + code
 		timer = setTimeout(() => { if (connecting) lost('Keine Antwort. Zuerst das Startgerät verbinden.') }, 19000)
 		if (host && peer && !peer.destroyed && room) {
 			if (peer.disconnected) { try { peer.reconnect(); return } catch {} } else { ready();
@@ -1491,8 +1541,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		}
 		if (d.type === 'pick') act(id, d)
 	}
-	const N = 64,
-		colors = ['#f5ae5d', '#75d5ba', '#ed8699', '#85b6ff', '#cda4ff', '#c1dc66', '#f3834e', '#62d5ed', '#eea2d8', '#b9ac86']
+	const colors = ['#f5ae5d', '#75d5ba', '#ed8699', '#85b6ff', '#cda4ff', '#c1dc66', '#f3834e', '#62d5ed', '#eea2d8', '#b9ac86']
 	let demo = false,
 		bag = [],
 		discard = [],
@@ -1505,7 +1554,111 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		roundNo = 0,
 		previous = '',
 		preview
-	const path = i => 'karten/' + String(i).padStart(3, '0') + '.webp'
+	const baseSet = Array.from({ length: 64 }, (_, i) => String(i + 1).padStart(3, '0') + '.webp')
+	let catalog = baseSet.slice(),
+		checking = false
+	const fileOK = n => typeof n === 'string' && !/[\/\\]/.test(n) && /\.(jpe?g|webp|png)$/i.test(n)
+	const path = n => fileOK(n) ? 'karten/' + encodeURIComponent(n) : ''
+
+	function nextNo(n) {
+		const used = new Set(catalog.map(f => Number(f.split('.')[0])))
+		while (used.has(n)) n++
+		return n
+	}
+	async function scan() {
+		if (checking || view) return
+		const owner = /^([\w-]+)\.github\.io$/i.exec(location.hostname || '')?.[1]
+		const folder = (location.pathname || '').split('/').filter(Boolean)
+		if (folder.at(-1) === 'index.html') folder.pop()
+		const repo = folder.shift() || location.hostname
+		if (!owner) { $('total').textContent = '64 Standardkarten · Auto-Erkennung auf GitHub Pages'; return }
+		checking = true
+		for (const id of ['create', 'trial', 'refresh', 'photos']) $(id).disabled = true
+		$('total').textContent = 'Suche Karten …'
+		const abort = new AbortController(),
+			timeout = setTimeout(() => abort.abort(), 9000)
+		try {
+			const url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + [...folder, 'karten'].join('/')
+			const res = await fetch(url, { signal: abort.signal, cache: 'no-store', credentials: 'omit' })
+			if (!res.ok) throw Error('GitHub ' + res.status)
+			const files = await res.json()
+			const found = files.filter(f => f.type === 'file' && fileOK(f.name) && f.size > 0 && !f.name.startsWith('.')).map(f => f.name).sort()
+			if (found.length < 50) throw Error('Weniger als 50 Karten')
+			catalog = found
+			$('total').textContent = found.length + ' Karten verfügbar' + (files.length >= 1000 ? ' · Ordnergrenze erreicht' : '')
+		} catch (e) { $('total').textContent = 'Ordner nicht vollständig lesbar · ' + catalog.length + ' Karten aus der bisherigen Liste. Bitte später aktualisieren.' } finally {
+			clearTimeout(timeout);
+			checking = false
+			for (const id of ['create', 'trial', 'refresh', 'photos']) $(id).disabled = false
+			$('firstNo').value = nextNo(Math.max(64, ...catalog.map(n => /^\d{1,6}\./.test(n) ? parseInt(n) : 0)) + 1)
+		}
+	}
+	$('refresh').onclick = scan
+	const downloads = []
+
+	function clearDownloads() { while (downloads.length) URL.revokeObjectURL(downloads.pop());
+		$('files').replaceChildren() }
+	async function makeJPEG(file, fill) {
+		const src = URL.createObjectURL(file),
+			im = new Image(),
+			c = document.createElement('canvas')
+		try {
+			im.src = src;
+			await im.decode()
+			const w = im.naturalWidth,
+				h = im.naturalHeight
+			if (!w || !h) throw Error()
+			const scale = (fill ? Math.max : Math.min)(600 / w, 900 / h)
+			const width = Math.max(2, Math.round((fill ? 600 : w * scale) / 2) * 2)
+			const height = Math.max(2, Math.round((fill ? 900 : h * scale) / 2) * 2)
+			c.width = width;
+			c.height = height
+			const g = c.getContext('2d')
+			g.fillStyle = '#19243a';
+			g.fillRect(0, 0, width, height)
+			g.drawImage(im, (width - w * scale) / 2, (height - h * scale) / 2, w * scale, h * scale)
+			let out
+			for (const q of [.89, .81, .72, .62, .5, .4]) {
+				out = await new Promise(resolve => c.toBlob(resolve, 'image/jpeg', q))
+				if (!out || out.type !== 'image/jpeg') throw Error()
+				if (out.size <= 200000) break
+			}
+			return out
+		} finally { URL.revokeObjectURL(src);
+			c.width = c.height = 1 }
+	}
+	$('photos').onchange = async e => {
+		const input = e.target,
+			files = Array.from(input.files),
+			fill = $('crop').checked
+		if (!files.length) return
+		clearDownloads();
+		input.disabled = true
+		let n = nextNo(Math.max(1, Math.floor(Number($('firstNo').value) || 65)))
+		try {
+			for (const file of files) {
+				const row = item($('files'), 'section', '')
+				try {
+					const blob = await makeJPEG(file, fill),
+						name = String(n).padStart(3, '0') + '.jpg'
+					n = nextNo(n + 1)
+					const url = URL.createObjectURL(blob);
+					downloads.push(url)
+					const img = item(row, 'img', '');
+					img.src = url;
+					img.alt = 'Vorschau'
+					const a = item(row, 'a', name + ' · ' + Math.ceil(blob.size / 1000) + ' KB herunterladen')
+					a.download = name;
+					a.href = url
+				} catch { row.textContent = file.name + ' konnte nicht gelesen werden. Bitte als JPEG exportieren.' }
+			}
+		} finally { input.value = '';
+			input.disabled = false;
+			$('firstNo').value = n }
+	}
+	$('convert').onclick = () => $('studio').showModal()
+	$('closeStudio').onclick = () => $('studio').close()
+	scan()
 
 	function shuffle(a) {
 		for (let i = a.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1));
@@ -1526,7 +1679,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		delta = {};
 		previous = '';
 		roundNo = 0
-		bag = shuffle(Array.from({ length: N }, (_, i) => i + 1));
+		bag = shuffle([...catalog]);
 		discard = []
 		room.players.forEach(p => p.score = 0);
 		publish()
@@ -1599,6 +1752,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		const done = ['result', 'end'].includes(room.phase)
 		return {
 			...room,
+			cardCount: catalog.length,
 			number: roundNo,
 			active,
 			hand: hands[id] || [],
@@ -1659,7 +1813,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		const name = id => person(id)?.name || ''
 		if (changed) { $('clue').value = ''; if (done) tone(true);
 			window.scrollTo?.(0, 0) }
-		$('round').textContent = phase === 'lobby' ? 'Watt siehste?' : 'Runde ' + s.number + ' · ' + name(s.maker) + ' erzählt'
+		$('round').textContent = phase === 'lobby' ? 'Watt siehste? · ' + s.cardCount + ' Karten' : 'Runde ' + s.number + ' · ' + name(s.maker) + ' erzählt'
 		$('headline').textContent = ({ lobby: 'Alle an Bord?', clue: lead ? 'Was siehst du?' : 'Die Geschichte entsteht …', play: 'Welche Karte passt?', vote: 'Welche war das Original?', result: 'Die Auflösung', end: 'Am Ziel!' })[phase]
 		$('line').textContent = s.clue ? '„' + s.clue + '“' : ''
 		$('note').textContent = phase === 'lobby' ? (demo ? 'Zwei simulierte Gäste wählen zufällig.' : online + ' von 10 online · Ab 3 Personen. Tippe auf den Raumcode, um den Link zu kopieren.') : done ? (phase === 'end' ? 'Gewonnen: ' + s.players.filter(p => p.score === Math.max(...s.players.map(q => q.score))).map(p => p.name).join(', ') : 'Gold markiert die ursprüngliche Karte.') : !playing ? 'Du spielst ab der nächsten Runde mit.' : phase === 'clue' ? (lead ? 'Gib einen Hinweis ein und wähle deine geheime Karte.' : 'Schau dir deine fünf Karten schon einmal an.') : phase === 'play' ? (s.mine ? 'Deine Karte liegt verdeckt.' : 'Lege eine passende Karte dazu.') : lead ? 'Die anderen stimmen ab.' : s.vote ? 'Stimme abgegeben.' : 'Tippe auf eine fremde Karte und bestätige deine Wahl.'
@@ -1675,6 +1829,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			const b = item(tile, 'button', '');
 			b.className = 'card'
 			const img = item(b, 'img', '');
+			img.onerror = () => { img.alt = 'Nicht geladen: ' + i };
 			img.src = path(i);
 			img.alt = 'Bild ' + (j + 1)
 			b.onclick = () => {
